@@ -1,0 +1,13 @@
+name = "Toxoids Species Pack"
+localizable_name = "DLC_TOXOIDS_SPECIES"
+archive = "dlc/dlc028_toxoids/dlc028.zip"
+steam_id = 2115770
+msgr_id = "9NKWHD2Q0L56"
+rail_id = 0
+pops_id = "dlc028_toxoids"
+affects_checksum = no
+affects_compatability = yes
+zip_checksum = "b54da5413d1c426bc06c04fcc0829324"
+third_party_content = no
+category = "species_pack"
+thumbnail = "thumbnail.png"

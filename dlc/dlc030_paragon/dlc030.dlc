@@ -1,0 +1,13 @@
+name = "Galactic Paragons"
+localizable_name = "DLC_PARAGON"
+archive = "dlc/dlc030_paragon/dlc030.zip"
+steam_id = 2380030
+msgr_id = "9PF95G4X943K"
+rail_id = 0
+pops_id = "dlc030_paragon"
+affects_checksum = no
+affects_compatability = yes
+zip_checksum = "78d4c119397d6029c295626a9abb0d0c"
+third_party_content = no
+category = "expansion"
+thumbnail = "thumbnail.png"

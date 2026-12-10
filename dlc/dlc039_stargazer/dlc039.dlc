@@ -1,0 +1,13 @@
+name = "Stargazer Species Portrait"
+localizable_name = "DLC_STARGAZER"
+archive = "dlc/dlc039_stargazer/dlc039.zip"
+steam_id = 3417860
+msgr_id = "9NCLJ43HFFJK"
+rail_id = 0
+pops_id = "dlc039_stargazer"
+affects_checksum = no
+affects_compatability = yes
+zip_checksum = "784d591b0bdb8ed72b8a12320e45c6dd"
+third_party_content = no
+category = "content_pack"
+thumbnail = "thumbnail.png"

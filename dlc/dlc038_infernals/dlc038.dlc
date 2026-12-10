@@ -1,0 +1,13 @@
+name = "Infernals Species Pack"
+localizable_name = "DLC_INFERNALS_SPECIES"
+archive = "dlc/dlc038_infernals/dlc038.zip"
+steam_id = 3283220
+msgr_id = "9N9VNZ7BVG1R"
+rail_id = 0
+pops_id = "dlc038_infernals"
+affects_checksum = no
+affects_compatability = yes
+zip_checksum = "3b2fffb1be016743a273a73835e53bf0"
+third_party_content = no
+category = "species_pack"
+thumbnail = "thumbnail.png"

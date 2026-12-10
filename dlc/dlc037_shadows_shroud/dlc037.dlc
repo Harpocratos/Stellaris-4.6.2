@@ -1,0 +1,13 @@
+name = "Shadows of the Shroud"
+localizable_name = "DLC_SHADOWSOFTHESHROUD"
+archive = "dlc/dlc037_shadows_shroud/dlc037.zip"
+steam_id = 3417850
+rail_id = 0
+msgr_id = "9NS9J2WT0P1M"
+pops_id = "dlc037_shadows_shroud"
+affects_checksum = no
+affects_compatability = yes
+zip_checksum = "621300937ad9943e8aff13bc6e8bd3b5"
+third_party_content = no
+category = "expansion"
+thumbnail = "thumbnail.png"
