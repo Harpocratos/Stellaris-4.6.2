@@ -1,0 +1,63 @@
+# Event chains.
+
+# counter, counters that can be increased and checked from effects and triggers
+# 	max: int, maximum value counter can reach
+#	show_when_zero: bool (default true), if false, counter isn't displayed when it has a value of 0
+#
+# Localization needed:
+# event_chain_chainnkey_title, a title to show in the situation log.
+# event_chain_chainnkey_desc, a description to show in the situation log.
+
+living_planet_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_scanning_beam.dds"
+	picture = GFX_evt_ocean
+
+	abort_trigger = {
+		NOT = { exists = event_target:living_planet_tar }
+	}
+	situation_log_category = anomalies
+}
+
+ketling_study_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_society.dds"
+	picture = GFX_evt_city_ruins
+	situation_log_category = anomalies
+}
+
+l_cluster_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_surreal_visions
+	counter = {
+		clues = {
+			max = 7
+		}
+	}
+	situation_log_category = developments
+}
+
+generation_ship_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_ship_in_orbit
+	counter = {
+		planet_found = {
+			max = 1
+		}
+	}
+	situation_log_category = anomalies
+}
+
+star_crazy_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_ship_in_orbit
+	counter = {
+		corrupt_data_investigated = {
+			max = 3
+		}
+	}
+}
+
+negative_mass = {
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	picture = GFX_evt_physics_research
+	situation_log_category = urgent_matters
+}

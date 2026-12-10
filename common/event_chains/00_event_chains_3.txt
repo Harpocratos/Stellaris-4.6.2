@@ -1,0 +1,151 @@
+star_power_chain = {
+	picture = GFX_evt_star_yellow
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+	counter = {
+		systems_visited_poi = {
+			max = 2
+		}
+	}
+	situation_log_category = anomalies
+}
+
+market_founding_chain = {
+	picture = GFX_evt_financial_instruments
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	situation_log_category = developments
+}
+
+market_relocation_chain = {
+	picture = GFX_evt_tradestation_interior
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	situation_log_category = developments
+}
+
+clone_fertility_chain = {
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	abort_trigger = {
+		is_synthetic_empire = yes
+	}
+	situation_log_category = empire_concerns
+}
+
+tiyanki_graveyard_chain = {
+	picture = GFX_evt_unidentified_monster
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	situation_log_category = developments
+}
+
+machine_uprising_chain = {
+	picture = GFX_evt_robot_assembly_plant
+	icon = "gfx/interface/icons/situation_log/situation_log_ai.dds"
+	situation_log_category = urgent_matters
+}
+
+snake_infestation_chain = {
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+}
+
+shrouded_ship_chain = {
+	picture = GFX_evt_ship_travel
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	counter = {
+		"shrouded_ship_discoveries" = {
+			max = 2
+		}
+	}
+	situation_log_category = developments
+}
+
+homeworlds_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_space_debris
+	counter = {
+		found_homeworlds = {
+			max = 3
+		}
+	}
+	situation_log_category = empire_concerns
+}
+
+MSI_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_announcement
+	situation_log_category = empire_concerns
+}
+
+whisperers_covenant_chain = {
+	picture = GFX_evt_shroudwalker_enclave
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	situation_log_category = developments
+}
+
+eater_covenant_chain = {
+	picture = GFX_evt_shroudwalker_enclave
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	situation_log_category = developments
+}
+
+composer_covenant_chain = {
+	picture = GFX_evt_shroudwalker_enclave
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	situation_log_category = developments
+}
+
+instrument_covenant_chain = {
+	picture = GFX_evt_shroudwalker_enclave
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	situation_log_category = developments
+}
+
+# MYRMEKU
+myrmeku_chain = {
+	picture = GFX_evt_underground_civilization
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+	abort_trigger = {
+		event_target:myrmeku_planet = {
+			OR = {
+				is_planet_class = pc_nuked
+				is_planet_class = pc_broken
+				NAND = {
+					exists = owner
+					owner = {
+						has_country_flag = myrmeku_flag@prev
+					}
+				}
+			}
+		}
+	}
+	situation_log_category = developments
+}
+
+fruitful_partnership_chain = {
+	picture = GFX_evt_fruitful_partnership
+	icon = "gfx/interface/icons/situation_log/situation_log_planet.dds"
+	situation_log_category = empire_concerns
+}
+
+fruitful_partnership_war_chain = {
+	picture = GFX_evt_fruitful_partnership
+	icon = "gfx/interface/icons/situation_log/situation_log_planet.dds"
+
+	abort_trigger = {
+		is_at_war = no
+	}
+	situation_log_category = empire_concerns
+}
+
+ideal_furnace_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_arc_crucible
+	situation_log_category = empire_concerns
+}
+
+toxoid_knights_finisher_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_knights
+	situation_log_category = empire_concerns
+}

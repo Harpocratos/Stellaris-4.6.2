@@ -1,0 +1,7 @@
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_authoritarian_ideological_reach_add = @enforcer_ideological_reach
+}

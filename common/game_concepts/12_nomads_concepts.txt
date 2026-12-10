@@ -1,0 +1,251 @@
+concept_deep_sleep_cryo_pods = {
+	icon = "gfx/interface/icons/deposits/d_cryo_pods.dds"
+}
+
+concept_deep_sleep_cryo_pods_renewed = {
+	icon = "gfx/interface/icons/deposits/d_cryo_pods.dds"
+}
+
+concept_prepare_deep_sleep = {
+	icon = "gfx/interface/icons/decisions/decision_deep_sleep.dds"
+}
+
+concept_install_cryo_pods = {
+	icon = "gfx/interface/icons/decisions/decision_deep_sleep.dds"
+}
+
+concept_arkship_harvestable_resources = {
+}
+
+concept_arkship_harvest_resources_planet_resources = {
+}
+
+concept_arkship_strategic_resources = {
+}
+
+concept_survey = {
+}
+
+concept_military_arkship_weapons = {
+}
+
+concept_star_luminosity = {
+	icon = "gfx/interface/icons/concepts/planet_classes/pc_type_f_g.dds"
+}
+
+concept_trait_photoadaptive_stars = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_artificial_colonies = {
+	alias = { concept_artificial_colony }
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_nomad_traits = {
+	alias = { concept_nomad_trait }
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_nomad_festival = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_journey_tracker = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_unique_encounters = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_job_sacred_path_elite = {
+	icon = "gfx/interface/icons/jobs/job_sacred_path_elite.dds"
+}
+
+concept_job_sacred_path_specialist = {
+	icon = "gfx/interface/icons/jobs/job_sacred_path_specialist.dds"
+}
+
+concept_job_sacred_path_civilian = {
+	icon = "gfx/interface/icons/jobs/job_sacred_path_civilian.dds"
+}
+
+concept_zone_ark_sacred_path_pilgrims = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_ark_pilgrimage.dds"
+}
+
+concept_situation_passenger_satisfaction = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_forever_cruise_passenger.dds"
+}
+
+concept_job_cruise_passenger = {
+	icon = "gfx/interface/icons/jobs/job_cruise_passenger.dds"
+}
+
+concept_job_cruise_passenger_unemployment = {
+	icon = "gfx/interface/icons/jobs/job_cruise_passenger_unemployment.dds"
+}
+
+concept_job_cruise_crew_overseer = {
+	icon = "gfx/interface/icons/jobs/job_cruise_crew_overseer.dds"
+}
+
+concept_zone_ark_forever_cruise_city_crew = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_forever_cruise_crew.dds"
+}
+
+concept_zone_ark_forever_cruise_city_passenger = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_forever_cruise_passenger.dds"
+}
+
+concept_zone_ark_forever_cruise_city_mixed = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_forever_cruise_mixed.dds"
+}
+
+concept_zone_ark_forever_cruise_crew = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_forever_cruise_crew.dds"
+}
+
+concept_zone_ark_forever_cruise_passenger = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_forever_cruise_passenger.dds"
+}
+
+concept_forever_cruise_district_specializations = { }
+
+concept_forever_cruise_buildings = { }
+
+concept_job_deep_sleep = {
+	icon = "gfx/interface/icons/jobs/job_ark_deep_sleep.dds"
+}
+
+concept_nomadic_empire = {
+	alias = { concept_nomadic_empires }
+	databank = {
+		category = db_empire
+		icon = "GFX_text_nomad"
+		picture = "GFX_evt_arkship_in_orbit"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_settled_empire = {
+	alias = { concept_settled_empires }
+	databank = {
+		category = db_empire
+		icon = "GFX_text_databank_colony"
+		picture = "GFX_evt_colony_settlement"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_arkship = {
+	alias = { concept_arkships }
+	databank = {
+		category = db_colony
+		icon = "GFX_text_arkship"
+		picture = "GFX_evt_nomad_default"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_logistic_ship = {
+	alias = { concept_logistic_ships }
+	databank = {
+		category = db_development
+		icon = "GFX_text_construction_ship"
+		picture = "GFX_evt_waystation"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_operational_reserves = {
+	databank = {
+		category = db_development
+		icon = "GFX_text_operational_reserves"
+		picture = "GFX_evt_waystation"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_contract = {
+	alias = { concept_contracts }
+	databank = {
+		category = db_empire
+		icon = "GFX_text_contract"
+		picture = "GFX_evt_nomad_contracts"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_waystation = {
+	alias = { concept_waystations }
+	databank = {
+		category = db_development
+		icon = "GFX_text_waystation"
+		picture = "GFX_evt_waystation"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_wayline = {
+	alias = { concept_waylines }
+	databank = {
+		category = db_development
+		icon = "GFX_text_wayline"
+		picture = "GFX_evt_waystation"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_wayline_pact = {
+	alias = { concept_wayline_pacts }
+	databank = {
+		category = db_development
+		icon = "GFX_text_databank_development"
+		picture = "GFX_evt_waystation"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+}
+
+concept_arkship_settle = {
+	alias = { concept_arkship_settling }
+	databank = {
+		category = db_colony
+		icon = "GFX_text_settle"
+		picture = "GFX_evt_arkship_bridge"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+	icon = "gfx/interface/icons/concepts/concept_nomad.dds"
+}
+
+concept_arkship_embark = {
+	alias = { concept_arkship_embarkation concept_arkship_embarking }
+	databank = {
+		category = db_colony
+		icon = "GFX_text_embark"
+		picture = "GFX_evt_arkship_bridge"
+		postfix = "REQUIRES_NOMADS_DLC"
+	}
+	icon = "gfx/interface/icons/concepts/concept_nomad.dds"
+}
+
+concept_arkship_lithoid_consume_world = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_arkship_nanotech_consume_world = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_waystation_tribute = {
+	icon = "gfx/interface/icons/concepts/concept.dds"
+}
+
+concept_zone_ark_food = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_food_market.dds"
+}
+
+concept_zone_ark_harvest = {
+	icon = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_minerals.dds"
+}

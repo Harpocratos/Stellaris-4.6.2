@@ -1,0 +1,2436 @@
+###################
+# Event Jobs
+###################
+
+# Special purge used by events
+event_purge = {
+	is_capped_by_modifier = no
+	category = purge
+
+	tags = { }
+
+	purge = purge_normal
+
+	possible = {
+		has_pop_group_flag = event_purge
+	}
+
+	resources = {
+		category = planet_purge_jobs
+	}
+
+	weight = {
+		weight = 999999
+	}
+}
+
+ratling_scavenger = {
+	category = worker
+
+	can_set_priority = no
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			building_icon = building_junkheap
+		}
+	}
+
+	tags = { food minerals consumer_goods }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_sapient = yes
+	}
+
+	possible = {
+		hidden_trigger = { exists = owner }
+		owner = { is_country_type = ratlings }
+	}
+
+	resources = {
+		category = planet_farmers
+		produces = {
+			food = 1
+			minerals = 1
+			consumer_goods = 1
+		}
+	}
+
+	weight = {
+		weight = @worker_job_weight
+	}
+
+	inline_script = "jobs/automodding_priority_food"
+
+}
+
+odd_factory_worker = {
+	category = worker
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_primitive_factory
+		}
+	}
+
+	tags = { alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_worker_job
+
+	inline_script = "jobs/inf_navalcap_jobs"
+
+	resources = {
+		category = planet_metallurgists
+		produces = {
+			alloys = 4
+		}
+	}
+
+	weight = {
+		weight = 999
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				owner = { has_country_flag = odd_factory_pause }
+				colony? = { pop_amount < 200 } # Odd Factory should not risk completely depopulating a colony
+			}
+		}
+	}
+	inline_script = "jobs/automodding_priority_alloys"
+
+}
+
+odd_factory_drone = {
+	category = simple_drone
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_primitive_factory
+		}
+	}
+
+	tags = { alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+	possible = { simple_drone_trigger = yes }
+
+	inline_script = "jobs/inf_navalcap_jobs"
+
+	resources = {
+		category = planet_metallurgists
+		produces = {
+			alloys = 4
+		}
+	}
+
+	weight = {
+		weight = 999
+		modifier = {
+			factor = 0
+			colony? = { pop_amount < 200 } # Odd Factory should not risk completely depopulating a colony
+		}
+	}
+	inline_script = "jobs/automodding_priority_alloys"
+
+}
+
+underground_trade_worker = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_holo_theatres
+			icon = clerk
+		}
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+underground_contact_drone = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_holo_theatres
+			icon = spawning_drone
+		}
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+dimensional_portal_researcher = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_research_lab_1
+			icon = researcher
+		}
+	}
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		complex_specialist_job_check_trigger = yes
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_normal
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 600
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_high
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 1200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_low
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 300
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_crisis
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 6
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_closed
+			}
+			physics_research = -3
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_energy
+			}
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_void
+			}
+			sr_dark_matter = 0.2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_void2
+			}
+			sr_dark_matter = 1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_trade_normal
+			}
+			trade = 6
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_trade_high
+			}
+			trade = 12
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_trade_low
+			}
+			trade = 3
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_trade_crisis
+			}
+			trade = 2
+		}
+		upkeep = {
+			consumer_goods = 3
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = dportal_hell
+			}
+			consumer_goods = 3
+		}
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @specialist_job_weight
+		modifier = {
+			mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+			colony? = { has_carrier_flag = dportal_trader }
+		}
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.5
+			AND = {
+				colony? = {
+					has_carrier_flag = dportal_hell
+				}
+				is_spiritualist = yes
+			}
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 5
+			has_trait = trait_cyborg_creed_of_research
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+dimensional_portal_researcher_gestalt = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_research_lab_1
+			icon = researcher
+		}
+	}
+
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_normal
+			}
+		}
+		planet_amenities_no_happiness_add = 600
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_high
+			}
+		}
+		planet_amenities_no_happiness_add = 1200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_low
+			}
+		}
+		planet_amenities_no_happiness_add = 300
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_crisis
+			}
+		}
+		planet_amenities_no_happiness_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 6
+		}
+		produces = {
+			trigger = {
+				colony? = {
+					has_modifier = dportal_trade_normal
+				}
+			}
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				colony? = {
+					has_modifier = dportal_trade_high
+				}
+			}
+			energy = 8
+
+		}
+		produces = {
+			trigger = {
+				colony? = {
+					has_modifier = dportal_trade_low
+				}
+			}
+			energy = 4
+		}
+		produces = {
+			trigger = {
+				colony? = {
+					has_modifier = dportal_trade_crisis
+				}
+			}
+			energy = 2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_closed
+			}
+			physics_research = -3
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_energy
+			}
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_void
+			}
+			sr_dark_matter = 0.2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = dportal_void2
+			}
+			sr_dark_matter = 1
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_machine_empire = yes }
+			}
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+				owner? = {
+					is_hive_empire = yes
+					is_lithoid_empire = no
+				}
+			}
+			food = 3
+		}
+		upkeep = {
+			trigger = {
+				owner? = {
+					is_hive_empire = yes
+					is_lithoid_empire = yes
+				}
+			}
+			minerals = 3
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_gestalt = no }
+			}
+			consumer_goods = 3
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_gestalt = no }
+				has_carrier_flag = dportal_hell
+			}
+			consumer_goods = 3
+		}
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @complex_drone_job_weight
+		modifier = {
+			mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+			colony? = { has_carrier_flag = dportal_trader }
+		}
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 0.5
+			AND = {
+				colony? = {
+					has_carrier_flag = dportal_hell
+				}
+				is_spiritualist = yes
+			}
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+space_time_anomaly_researcher = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_research_lab_1
+			icon = researcher
+		}
+	}
+
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		complex_specialist_job_check_trigger = yes
+	}
+
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 4
+			engineering_research = 2
+			sr_dark_matter = 0.2
+		}
+		upkeep = {
+			consumer_goods = 2
+		}
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @specialist_job_weight
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+space_time_anomaly_researcher_gestalt = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_research_lab_1
+			icon = researcher
+		}
+	}
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 4
+			engineering_research = 2
+			sr_dark_matter = 0.2
+		}
+
+		upkeep = {
+			trigger = {
+				owner? = { is_machine_empire = yes }
+			}
+			energy = 4
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = yes }
+			}
+			minerals = 6
+		}
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @complex_drone_job_weight
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 5
+			has_trait = trait_cyborg_creed_of_research
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+### Feral Overload Jobs
+
+# Feral Overload - Utilize Option - Gas Plant Engineers
+
+# Ordinary Species
+gas_plant_engineer = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_refinery
+			icon = gas_extractor
+		}
+	}
+
+	tags = { strategic_resource exotic_gases }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_deposit = d_spore_vents
+			}
+		}
+		modifier = {
+			planet_jobs_exotic_gases_produces_mult = 0.05
+		}
+	}
+
+	resources = {
+		category = planet_refiners
+		produces = {
+			exotic_gases = 3
+		}
+		upkeep = {
+			minerals = 10
+		}
+	}
+
+	weight = {
+		weight = @specialist_job_weight
+	}
+
+}
+
+# Gestalt Species
+gas_plant_engineer_gestalt = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_refinery
+			icon = gas_refiner_drone
+		}
+	}
+	tags = { strategic_resource exotic_gases }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_deposit = d_spore_vents
+			}
+		}
+		modifier = {
+			planet_jobs_exotic_gases_produces_mult = 0.05
+		}
+	}
+
+	resources = {
+		category = planet_refiners
+		produces = {
+			exotic_gases = 3
+		}
+		upkeep = {
+			minerals = 10
+		}
+	}
+
+	weight = {
+		weight = @specialist_job_weight
+	}
+
+}
+
+# Feral Overload - Exterminate Option - Cave Cleaners
+
+# Ordinary Species
+cave_cleaner = {
+	possible = { always = no }
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_mineral_purification_plant
+			icon = miner
+		}
+	}
+}
+
+# Gestalt Species
+cave_cleaner_gestalt = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_mineral_purification_plant
+			icon = mining_drone
+		}
+	}
+	tags = { minerals }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+	possible = { simple_drone_trigger = yes }
+
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_deposit = d_cave_shroom_veins
+			}
+		}
+		modifier = {
+			planet_jobs_minerals_produces_mult = 0.1
+		}
+	}
+
+	resources = {
+		category = planet_miners
+		produces = {
+			minerals = 5
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	weight = {
+		weight = @simple_drone_job_weight
+	}
+
+	inline_script = "jobs/automodding_priority_minerals"
+
+}
+
+#Dinosaur Hunters
+titan_hunter = {
+	category = worker
+
+	swappable_data = {
+		default = {
+			icon = hunter_gatherer
+		}
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Robot Caretaker for Lonely Bot
+robot_caretaker = {
+	category = specialist
+
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_autochthon_monument
+		}
+	}
+	tags = { research unity }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		complex_specialist_job_check_trigger = yes
+	}
+
+	resources = {
+		category = planet_bureaucrats
+		produces = {
+			unity = 2.5
+			engineering_research = 2.5
+		}
+	}
+
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @specialist_job_weight
+		# Negative
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 0.5
+			OR = {
+				has_trait = trait_wasteful
+				has_trait = trait_robot_wasteful
+			}
+		}
+		# Positive
+		modifier = {
+			factor = 3
+			has_trait = trait_conservational
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_unity"
+
+}
+
+#Turtle Miner Regular
+turtle_miner = {
+	category = worker
+
+	possible = { always = no }
+
+	swappable_data = {
+		default = {
+			icon = miner
+		}
+	}
+}
+
+#Turtle Miner Gestalt
+turtle_miner_gestalt = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			icon = mining_drone
+		}
+	}
+
+	tags = { minerals food }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+	possible = { simple_drone_trigger = yes }
+
+	resources = {
+		category = planet_miners
+		produces = {
+			minerals = 3
+			food = 2
+		}
+		produces = {
+			trigger = {
+				colony? = { has_active_building = building_food_processing_facility }
+			}
+			food = 1
+		}
+		produces = {
+			trigger = {
+				colony? = { has_active_building = building_food_processing_center }
+			}
+			food = 2
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	weight = {
+		weight = @simple_drone_job_weight
+		modifier = {
+			factor = 1.1
+			owner = { has_valid_civic = civic_agrarian_idyll }
+		}
+		modifier = {
+			factor = 0.25
+			can_take_servant_job = yes
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_minerals"
+
+}
+
+# Bio-assistants
+machine_nurse = {
+	category = bio_trophy
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			building_icon = building_medical_2
+		}
+	}
+
+	tags = { unity }
+
+	possible_pre_triggers = {
+		is_sapient = yes
+	}
+
+	possible = {
+		has_citizenship_type = { type = citizenship_organic_trophy country = owner }
+	}
+
+	resources = {
+		category = planet_bio_trophies
+		produces = {
+			unity = 1.5
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		modifier = {
+			planet_jobs_complex_and_simple_drone_produces_mult = 0.05
+		}
+	}
+
+	weight = {
+		weight = @special_job_weight
+		modifier = {
+			factor = 200 # brings @special_job_weight up to 2
+			OR = {
+				colony.controller? = {
+					any_situation = {
+						is_situation_type = situation_geomagnetic_storm
+						# more weight than normal bio-trophy job when the situation is active
+					}
+				}
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_unity"
+}
+
+# Ancient Manufactorium Complex event job
+
+manufactorium_specialist = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_ancient_cryo_chamber
+			icon = foundry
+		}
+	}
+	tags = { alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		complex_specialist_job_check_trigger = yes
+	}
+
+	inline_script = "jobs/inf_navalcap_jobs"
+
+	resources = {
+		category = planet_metallurgists
+		produces = { #no modifiers min: 2 max: 7
+			alloys = 5
+		}
+		upkeep = { #no modifiers min: 2 food/3 minerals max: 9
+			minerals = 5
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_crafters
+			}
+			unity = 0.25
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_subterranean
+			}
+			unity = 0.25
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_dwarven_craft
+			}
+			unity = 0.5
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_earthquake_upkeep
+			}
+			minerals = 2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_earthquake_production
+			}
+			alloys = -1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_guardians_produce
+			}
+			alloys = -1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_engineering
+			}
+			engineering_research = 0.5
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_society
+			}
+			society_research = 0.5
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_work_production
+			}
+			alloys = -1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_work_production
+			}
+			minerals = -1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_random_good
+			}
+			minerals = -1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_environmentalists
+			}
+			minerals = -2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_despoilers
+			}
+			alloys = 1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_took_opportunity
+			}
+			alloys = 1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_took_opportunity
+			}
+			minerals = 2
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_took_opportunity_bad
+			}
+			minerals = 1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_catalytic
+			}
+			minerals = -2
+			food = 2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_remnants
+			}
+			alloys = 1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_remnants
+			}
+			minerals = 1
+		}
+	}
+
+	weight = {
+		weight = @special_job_weight
+	}
+	inline_script = "jobs/automodding_priority_alloys"
+
+}
+
+manufactorium_complex_drone = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_ancient_cryo_chamber
+			icon = foundry
+		}
+	}
+	tags = { alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	inline_script = "jobs/inf_navalcap_jobs"
+
+	resources = {
+		category = planet_metallurgists
+		produces = { #no modifiers min: 3 max: 8
+			alloys = 6
+		}
+		upkeep = { #no modifiers min: 1 (with 2 food added)/3 without food change max: 9
+			minerals = 5
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_subterranean
+			}
+			unity = 0.25
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_earthquake_upkeep
+			}
+			minerals = 2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_earthquake_production
+			}
+			alloys = -1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_engineering
+			}
+			engineering_research = 0.5
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_society
+			}
+			society_research = 0.5
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_environmentalists
+			}
+			minerals = -2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_despoilers
+			}
+			alloys = 1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_took_opportunity
+			}
+			alloys = 1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_took_opportunity
+			}
+			minerals = 2
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_took_opportunity_bad
+			}
+			minerals = 1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_catalytic
+			}
+			minerals = -2
+			food = 2
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = manufactorium_remnants
+			}
+			alloys = 1
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = manufactorium_remnants
+			}
+			minerals = 1
+		}
+	}
+
+	weight = {
+		weight = @complex_drone_job_weight
+	}
+	inline_script = "jobs/automodding_priority_alloys"
+
+}
+
+manufactorium_scraper = {
+	possible = { always = no }
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_mineral_purification_plant
+			icon = miner
+		}
+	}
+}
+
+manufactorium_scraper_drone = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_ancient_cryo_chamber
+			icon = miner
+		}
+	}
+	tags = { minerals alloys research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	resources = {
+		category = planet_miners
+		produces = {
+			minerals = 1
+			alloys = 1
+			engineering_research = 0.25
+		}
+	}
+
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @simple_drone_job_weight
+	}
+
+	inline_script = "jobs/automodding_priority_minerals"
+
+}
+
+# Ancient Manufactorium Complex event job
+archivist = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_master_archive
+			icon = fe_archivist
+		}
+	}
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		complex_specialist_job_check_trigger = yes
+	}
+
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 3
+			engineering_research = 3
+			society_research = 3
+		}
+		upkeep = {
+			consumer_goods = 2
+		}
+		upkeep = {
+			trigger = {
+				has_carrier_flag = has_science_ministry
+			}
+			consumer_goods = 1
+		}
+	}
+
+	overlord_resources = {
+		category = planet_requisitioned_research
+		produces = {
+			trigger = {
+				colony? = {
+					has_carrier_flag = has_science_ministry
+				}
+			}
+			physics_research = 0.5
+			engineering_research = 0.5
+			society_research = 0.5
+		}
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @specialist_job_weight
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+puddle_technician = {
+	category = worker
+
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_food_processing_facility
+		}
+	}
+
+	tags = { food alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_worker_job
+	possible = {
+		hidden_trigger = { exists = owner }
+		owner = {
+			is_gestalt = no
+		}
+	}
+
+	resources = {
+		category = planet_farmers
+		produces = {
+			food = 6
+			alloys = 1
+		}
+		produces = {
+			trigger = {
+				owner? = { is_robot_empire = yes }
+			}
+			food = -1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = has_produce_requisitorium
+			}
+			food = @requisitorium_food_reduction
+		}
+	}
+
+	overlord_resources = {
+		category = planet_requisitioned_food
+		produces = {
+			trigger = {
+				colony? = {
+					has_carrier_flag = has_produce_requisitorium
+				}
+			}
+			food = @requisitorium_food_overlord
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_valid_civic = civic_agrarian_idyll
+				NOT = {
+					has_valid_civic = civic_dystopian_society
+				}
+			}
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	weight = {
+		weight = @worker_job_weight
+		modifier = {
+			factor = 1.1
+			owner = { has_valid_civic = civic_agrarian_idyll }
+		}
+		modifier = {
+			factor = 10
+			is_enslaved = yes
+			can_take_servant_job = no
+			NOT = {
+				has_slavery_type = { type = slavery_indentured }
+			}
+		}
+		modifier = {
+			factor = 3
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = { has_technology = tech_droid_workers }
+		}
+		modifier = {
+			factor = 200
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = {
+				NOT = { has_technology = tech_droid_workers }
+			}
+		}
+		modifier = {
+			factor = 0.25
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+			owner = { has_valid_civic = civic_agrarian_idyll }
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_food"
+
+}
+
+puddle_technician_drone = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_food_processing_facility
+		}
+	}
+
+	tags = { food alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+	possible = {
+		hidden_trigger = { exists = owner }
+		owner = {
+			is_gestalt = yes
+		}
+	}
+
+	resources = {
+		category = planet_farmers
+		produces = {
+			food = 6
+			alloys = 1
+		}
+		produces = {
+			trigger = {
+				owner? = { is_robot_empire = yes }
+			}
+			food = -1
+		}
+		produces = {
+			trigger = {
+				has_carrier_flag = has_produce_requisitorium
+			}
+			food = @requisitorium_food_reduction
+		}
+	}
+
+	overlord_resources = {
+		category = planet_requisitioned_food
+		produces = {
+			trigger = {
+				colony? = {
+					has_carrier_flag = has_produce_requisitorium
+				}
+			}
+			food = @requisitorium_food_overlord
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_valid_civic = civic_agrarian_idyll
+				NOT = {
+					has_valid_civic = civic_dystopian_society
+				}
+			}
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	weight = {
+		weight = @worker_job_weight
+		modifier = {
+			factor = 1.1
+			owner = { has_valid_civic = civic_agrarian_idyll }
+		}
+		modifier = {
+			factor = 10
+			is_enslaved = yes
+			can_take_servant_job = no
+			NOT = {
+				has_slavery_type = { type = slavery_indentured }
+			}
+		}
+		modifier = {
+			factor = 3
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = { has_technology = tech_droid_workers }
+		}
+		modifier = {
+			factor = 200
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = {
+				NOT = { has_technology = tech_droid_workers }
+			}
+		}
+		modifier = {
+			factor = 0.25
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+			owner = { has_valid_civic = civic_agrarian_idyll }
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_food"
+
+}
+
+#Stasis Prison Colony Chain Jobs
+stasis_warden = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = BATTLE_THRALL_JOB_TRIGGER
+			building_icon = building_precinct_house
+			icon = enforcer
+		}
+	}
+
+	tags = { research enforcer crime }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		battle_thrall_job_check_trigger = yes
+	}
+
+	resources = {
+		category = planet_enforcers
+		inline_script = "jobs/job_enforcer_triggered_resources"
+		produces = {
+			physics_research = 2
+		}
+	}
+
+	planet_modifier = {
+		planet_crime_add = -25
+		planet_stability_add = 1
+	}
+
+	inline_script = "jobs/job_enforcer_additional_modifiers"
+	inline_script = "jobs/research_tag_modifiers"
+	inline_script = "jobs/enforcer_tag_modifiers"
+
+	weight = {
+		weight = @specialist_job_weight
+
+		modifier = {
+			owner = { has_active_tradition = tr_domination_judgment_corps }
+		}
+
+		modifier = {
+			factor = 15
+			colony? = { planet_crime > 15}
+		}
+
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_trait = trait_resilient
+		}
+		modifier = {
+			factor = 2
+			has_trait = trait_very_strong
+		}
+		modifier = {
+			factor = 1.5
+			has_trait = trait_strong
+		}
+		modifier = {
+			factor = 10
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_military }
+		}
+		modifier = {
+			factor = 0.50
+			has_trait = trait_weak
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 1.1
+			has_trait = trait_cybernetic
+		}
+		modifier = {
+			factor = 2
+			has_trait = trait_presapient_earthbound
+		}
+		modifier = {
+			factor = 1.1
+			has_trait = trait_limited_regeneration
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 2
+			has_trait = trait_lithoid
+		}
+	}
+
+}
+
+stasis_warden_drone = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_stronghold
+			icon = patrol_drone
+		}
+	}
+
+	tags = { research enforcer crime }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	resources = {
+		category = planet_jobs
+		produces = {
+			physics_research = 2
+			unity = 0.5
+		}
+	}
+
+	planet_modifier = {
+		planet_crime_no_happiness_add = -20
+	}
+
+	inline_script = "jobs/research_tag_modifiers"
+	inline_script = "jobs/enforcer_tag_modifiers"
+
+	weight = {
+		weight = @complex_drone_job_weight
+		modifier = {
+			factor = 50
+			colony? = { planet_crime > 22 }
+		}
+		modifier = {
+			weight = 20
+			owner? = { is_at_war = yes }
+		}
+		modifier = {
+			factor = 3
+			has_trait = trait_resilient
+		}
+		modifier = {
+			factor = 3
+			colony? = { planet_crime > 0 }
+			has_trait = trait_very_strong
+		}
+		modifier = {
+			factor = 2
+			colony? = { planet_crime > 0 }
+			has_trait = trait_strong
+		}
+		modifier = {
+			factor = 0.5
+			has_trait = trait_weak
+		}
+		modifier = {
+			factor = 2
+			has_trait = trait_lithoid
+		}
+		modifier = {
+			factor = 1.2
+			has_trait = trait_cybernetic
+		}
+	}
+
+}
+
+astrogarbage_collector = {
+	category = worker
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_junkheap
+			icon = low_tech_laborer
+		}
+	}
+
+	tags = { alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_worker_job
+
+	resources = {
+		category = planet_miners
+		produces = {
+			alloys = 2
+		}
+	}
+
+	planet_modifier = {
+		pop_environment_tolerance = 0.025
+	}
+
+	weight = {
+		weight = @worker_job_weight
+		modifier = {
+			factor = 10
+			is_enslaved = yes
+			can_take_servant_job = no
+			NOT = { has_slavery_type = { type = slavery_indentured } }
+		}
+		modifier = {
+			factor = 3
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = { has_technology = tech_droid_workers }
+		}
+		modifier = {
+			factor = 200
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = { NOT = { has_technology = tech_droid_workers } }
+		}
+		modifier = {
+			factor = 0.25
+			can_take_servant_job = yes
+		}
+	}
+	inline_script = "jobs/automodding_priority_alloys"
+
+}
+
+# Gestalt Species
+astrogarbage_collector_gestalt = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_refinery
+			icon = gas_refiner_drone
+		}
+	}
+	tags = { alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	planet_modifier = {
+		pop_environment_tolerance = 0.015
+	}
+
+	resources = {
+		category = planet_miners
+		produces = {
+			alloys = 3
+		}
+	}
+
+	weight = {
+		weight = @simple_drone_job_weight
+		modifier = {
+			factor = 1.1
+			exists = owner
+			years_passed < 1
+			owner = { has_valid_civic = civic_machine_assimilator }
+			has_trait = trait_cybernetic
+		}
+	}
+	inline_script = "jobs/automodding_priority_alloys"
+
+}
+
+@power_farmer_output = 12
+@power_farmer_alloy_upkeep = 0.5
+@power_farmer_mineral_upkeep = 2
+
+myrmeku_power_farmer = {
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_primitive_farm
+			icon = technician
+		}
+	}
+	tags = { energy }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	resources = {
+		category = planet_technician
+		produces = {
+			energy = @power_farmer_output
+		}
+		upkeep = {
+			minerals = @power_farmer_mineral_upkeep
+			alloys =  @power_farmer_alloy_upkeep
+		}
+	}
+	weight = {
+		weight = @specialist_job_weight
+	}
+
+	inline_script = "jobs/automodding_priority_energy"
+
+}
+
+myrmeku_power_farmer_gestalt = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_primitive_farm
+			icon = technician_drone
+		}
+	}
+	tags = { energy }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	resources = {
+		category = planet_technician
+		produces = {
+			energy = @power_farmer_output
+		}
+		upkeep = {
+			minerals = @power_farmer_mineral_upkeep
+			alloys =  @power_farmer_alloy_upkeep
+		}
+	}
+	weight = {
+		weight = @complex_drone_job_weight
+	}
+
+	inline_script = "jobs/automodding_priority_energy"
+
+}
+
+#Stratovent colony event chain jobs
+
+stratovent_researcher = {
+	category = specialist
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_nanolab_1
+			icon = xeno_zoo_keeper
+		}
+	}
+
+	tags = { research trade amenities }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	resources = {
+		category = planet_researchers
+		produces = {
+			society_research = 1.5
+			trade = 3
+		}
+		upkeep = {
+			consumer_goods = 3
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 300
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult||
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @specialist_job_weight
+		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+stratovent_refiner = {
+	category = specialist
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_bio_reprocessing_facilities
+			icon = gas_extractor
+		}
+	}
+
+	tags = { strategic_resource exotic_gases }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	resources = {
+		category = planet_miners
+		produces = {
+			exotic_gases = 2
+		}
+	}
+
+	weight = {
+		weight = @specialist_job_weight
+	}
+
+}
+
+stratovent_refiner_upg = {
+	category = specialist
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_bio_reprocessing_facilities
+			icon = gas_extractor
+		}
+	}
+	tags = { strategic_resource exotic_gases }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	resources = {
+		category = planet_miners
+		produces = {
+			exotic_gases = 3
+		}
+	}
+
+	weight = {
+		weight = @specialist_job_weight
+	}
+
+}
+
+stratovent_refiner_minerals = {
+	category = specialist
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_bio_reprocessing_facilities
+			icon = gas_extractor
+		}
+	}
+
+	tags = { strategic_resource exotic_gases minerals}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	resources = {
+		category = planet_miners
+		produces = {
+			exotic_gases = 1
+			minerals = 2
+		}
+	}
+
+	weight = {
+		weight = @specialist_job_weight
+	}
+	inline_script = "jobs/automodding_priority_minerals"
+
+}
+
+#Glacial Crisis event chain jobs
+
+mineral_diver = {
+	possible = { always = no }
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_mineral_purification_plant
+			icon = miner
+		}
+	}
+}
+
+mineral_diver_drone = {
+	category = simple_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon =  building_mineral_purification_plant
+			icon = mining_drone
+		}
+	}
+
+	tags = { minerals alloys }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+	possible = {
+		hidden_trigger = { exists = owner }
+		owner = {
+			is_gestalt = yes
+		}
+	}
+
+	resources = {
+		category = planet_miners
+		produces = {
+			minerals = 3
+			alloys = 1
+		}
+	}
+	weight = {
+		weight = @simple_drone_job_weight
+	}
+
+	inline_script = "jobs/automodding_priority_minerals"
+
+}
+
+#Rapid Desertification event chain jobs
+
+alien_hunter = {
+	category = worker
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_crude_huts
+			icon = hunter_gatherer
+		}
+	}
+	tags = { food }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_worker_job
+
+	resources = {
+		category = planet_farmers
+		produces = {
+			food = 2
+		}
+	}
+
+	planet_modifier = {
+		pop_environment_tolerance = 0.025
+	}
+
+	weight = {
+		weight = @worker_job_weight
+		modifier = {
+			factor = 10
+			is_enslaved = yes
+			can_take_servant_job = no
+			NOT = { has_slavery_type = { type = slavery_indentured } }
+		}
+		modifier = {
+			factor = 3
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = { has_technology = tech_droid_workers }
+		}
+		modifier = {
+			factor = 200
+			OR = {
+				is_non_sapient_robot = yes
+				is_shackled_robot = yes
+			}
+			can_take_servant_job = no
+			owner = { NOT = { has_technology = tech_droid_workers } }
+		}
+		modifier = {
+			factor = 0.25
+			can_take_servant_job = yes
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_food"
+
+}

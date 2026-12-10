@@ -1,0 +1,63 @@
+######################################
+#     EVENT CHAINS - Cosmic Storms #
+######################################
+
+### Precursors
+
+cs_inetian_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_cosmic_storms_broadcast_hacking
+	situation_log_category = precursors
+}
+
+cs_adAkkaria_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_cosmic_storms_broadcast_hacking
+	situation_log_category = precursors
+}
+
+### Origin
+
+cs_stormfever_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_origin_stormchasers_specialproject
+
+	counter = {
+		challenges_completed = {
+			max = 3
+		}
+	}
+	situation_log_category = empire_concerns
+}
+
+cs_stormfrenzy_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_origin_stormchasers_specialproject
+	situation_log_category = empire_concerns
+}
+
+# Planetary Modifiers
+
+cs_collided_planet_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_cosmic_storms_collided_planets
+	situation_log_category = developments
+}
+
+cs_stormbound_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_cosmic_storms_stormbound
+	situation_log_category = developments
+}
+
+cs_crimson_crawlers_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_crimson_crawlers
+	situation_log_category = developments
+}
+
+cs_but_they_are_cute_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_but_they_are_cute
+	situation_log_category = developments
+}

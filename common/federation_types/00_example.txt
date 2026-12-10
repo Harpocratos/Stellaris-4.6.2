@@ -1,0 +1,70 @@
+# Federation Types
+#
+# The federation type determines a federation's identity: its perk progression, formation
+# requirements, starting laws and AI desirability. The type key is also the localisation key
+# for its name. Special, non-selectable types live in 01_special_federation_types.txt.
+#
+# federation_type_example = {
+#
+#	### Identity ###
+#
+#	icon = GFX_default_federation                 # Sprite key for the federation type. Defaults to "GFX_<type key>" if omitted.
+#
+#	background = "gfx/interface/federation/example_bg.dds"  # Background texture. Defaults to "gfx/interface/federation/<type key>_bg.dds" if omitted.
+#
+#	base_intel = 60                               # Base intel the federation grants its members about each other.
+#
+#	### Availability ###
+#
+#	potential = {                                 # Whether this type can be offered when forming/converting a federation. Scope = Country, from = the other prospective member.
+#		always = yes
+#	}
+#
+#	allow = {                                     # Whether the type can actually be selected. Shown as requirements. Scope = Country, from = the other prospective member.
+#		federation_check_for_subject_trigger = yes
+#	}
+#
+#	valid_leader = {                              # Whether a member is eligible to be federation president. Scope = Country.
+#		always = yes
+#	}
+#
+#	### Levels and perks ###
+#
+#	levels = {                                    # Ordered federation rank progression. Each level grants its listed perks once reached.
+#		level_1 = {                               # Starting rank.
+#			experience = 1200                     # Federation experience required to advance to the next level. Omit on the final level.
+#			perks = {                             # Perk keys granted at this level. Defined in common/federation_perks/. Each key must be unique within the type.
+#				default_federation_passive
+#			}
+#		}
+#		level_2 = {
+#			experience = 2400
+#			perks = {
+#				federation_fleet_size_1
+#				cohesion_join_1
+#			}
+#		}
+#		# ... up to as many levels as desired; the last level has no experience entry.
+#	}
+#
+#	### Starting state ###
+#
+#	ownership_limits = default                    # Key into common/ownership_limits/ controlling how many systems/colonies members may hold. Errors if the key is invalid.
+#
+#	on_create = {                                 # Effects run when this type is set on a federation (e.g. set starting laws). Scope = Federation.
+#		set_federation_law = centralization_minimal
+#		set_federation_law = succession_type_rotation
+#	}
+#
+#	### AI ###
+#
+#	ai_weight = {                                 # AI desirability of forming/accepting this federation type. Scope = Country, from = the other party.
+#		base = 0
+#		modifier = {
+#			desc = federation_acceptance_peaceful_traders
+#			add = 10
+#			from = { has_ai_personality = peaceful_traders }
+#		}
+#	}
+#
+# }

@@ -1,0 +1,412 @@
+# Event chains.
+
+# counter, counters that can be increased and checked from effects and triggers
+# 	max: int, maximum value counter can reach
+#	show_when_zero: bool (default true), if false, counter isn't displayed when it has a value of 0
+#
+# Localization needed:
+# event_chain_chainnkey_title, a title to show in the situation log.
+# event_chain_chainnkey_desc, a description to show in the situation log.
+
+test_chain = {
+	counter = {
+		test_counter = {
+			max = 6
+		}
+	}
+}
+
+test_chain_2 = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+}
+
+migrating_forests_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_alien_nature
+	situation_log_category = developments
+}
+
+subterranean_civilization_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_in_the_dark
+	situation_log_category = developments
+}
+
+abandoned_terraforming_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_alien_planet
+	situation_log_category = developments
+}
+
+vultaum_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		vultaum_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+vultaum_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+yuht_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		yuht_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+yuht_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+first_league_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		first_league_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+first_league_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+irassian_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		irassian_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+irassian_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+cybrex_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		cybrex_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+cybrex_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+sublight_probes_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_satellite_in_orbit
+	counter = {
+		probes_recovered = {
+			max = 4
+		}
+	}
+	situation_log_category = developments
+}
+
+survey_habitable_worlds_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_alien_nature
+	counter = {
+		habitable_worlds_surveyed = {
+			max = 8
+		}
+	}
+	situation_log_category = developments
+}
+
+specimen_procurement_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_society_research
+	counter = {
+		specimens_collected = {
+			max = 7
+		}
+	}
+	situation_log_category = developments
+}
+
+radical_cult = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_alien_propaganda
+	situation_log_category = developments
+}
+
+survey_home_system = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_ship_in_orbit
+	situation_log_category = developments
+}
+
+establish_colony = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_big_landing_ship
+	counter = {
+		first_colony = {
+			max = 1
+		}
+	}
+}
+
+asteroid_sighted_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_asteroid_approaching_planet
+	counter = {
+		asteroid_destroyed = {
+			max = 1
+		}
+	}
+	situation_log_category = developments
+}
+
+coming_storm_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_throne_room
+	situation_log_category = crises
+}
+
+ghost_signal_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_satellite_in_orbit
+	situation_log_category = crises
+}
+
+ai_crisis_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_ai.dds"
+	picture = GFX_evt_sapient_AI
+	counter = {
+		assimilated_worlds = {
+		}
+		active_machine_worlds = {
+		}
+		contingency_kills_us = {
+		}
+		contingency_kills_others = {
+		}
+		contingency_victims = {
+		}
+	}
+	abort_trigger = {
+		has_global_flag = ai_invasion_defeated
+	}
+	situation_log_category = crises
+}
+
+prethoryn_scourge_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_swarm.dds"
+	picture = GFX_evt_throne_room
+	counter = {
+		infested_worlds = {
+		}
+		infested_worlds_cleansed = {
+		}
+		prethoryn_kills_us = {
+		}
+		prethoryn_kills_others = {
+		}
+		prethoryn_victims = {
+		}
+	}
+	abort_trigger = {
+		has_global_flag = prethoryn_invasion_defeated
+	}
+	situation_log_category = crises
+}
+
+extradimensional_invasion_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	picture = GFX_evt_wormhole
+	counter = {
+		dimensional_anchors_1 = {
+		}
+		extradimensional_kills_us_1 = {
+		}
+		extradimensional_kills_others_1 = {
+		}
+		extradimensional_victims_1 = {
+		}
+		extradimensional_planets_1 = {
+		}
+	}
+	abort_trigger = {
+		has_global_flag = extradimensional_invasion_defeated
+	}
+	situation_log_category = crises
+}
+
+extradimensional_invasion_chain_2 = {
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	picture = GFX_evt_wormhole
+	counter = {
+		dimensional_anchors_2 = {
+		}
+		extradimensional_kills_us_2 = {
+		}
+		extradimensional_kills_others_2 = {
+		}
+		extradimensional_victims_2 = {
+		}
+		extradimensional_planets_2 = {
+		}
+	}
+	abort_trigger = {
+		has_global_flag = extradimensional_invasion_defeated
+	}
+	situation_log_category = crises
+}
+
+extradimensional_invasion_chain_3 = {
+	icon = "gfx/interface/icons/situation_log/situation_log_extradimensional.dds"
+	picture = GFX_evt_wormhole
+	counter = {
+		dimensional_anchors_3 = {
+		}
+		extradimensional_kills_us_3 = {
+		}
+		extradimensional_kills_others_3 = {
+		}
+		extradimensional_victims_3 = {
+		}
+		extradimensional_planets_3 = {
+		}
+	}
+	abort_trigger = {
+		has_global_flag = extradimensional_invasion_defeated
+	}
+	situation_log_category = crises
+}
+
+hunting_hyacinth = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_star_chart
+	situation_log_category = empire_concerns
+}
+
+nomads_observation_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_star_chart
+	situation_log_category = developments
+}
+
+enigmatic_fortress_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_enigmatic_fortress
+	situation_log_category = developments
+}
+
+baol_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		baol_colonies = {
+		}
+	}
+	situation_log_category = precursors
+}
+
+feral_overload_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_alert.dds"
+	picture = GFX_evt_burning_settlement
+	situation_log_category = developments
+}
+
+find_the_curators = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_gas_giant_station
+
+	abort_trigger = {
+		OR = {
+			NOT = { exists = event_target:curator_enclave_country }
+			has_established_contact = event_target:curator_enclave_country
+			event_target:curator_poi = {
+				is_surveyed = {
+					who = prev
+					status = yes
+				}
+			}
+		}
+	}
+	situation_log_category = developments
+}
+
+fumongus_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_alien_nature
+	situation_log_category = developments
+}
+
+nemma_world_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_planet.dds"
+	picture = GFX_evt_continental
+	abort_trigger = {
+		owner = {
+			NOT = {
+				any_owned_planet = {
+					has_carrier_flag = turtle_world_colony
+				}
+			}
+		}
+	}
+	situation_log_category = developments
+}
+
+stratovent_world_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_planet.dds"
+	picture = GFX_evt_alien_nature
+	abort_trigger = {
+		owner = {
+			NOT = {
+				any_owned_planet = {
+					has_carrier_flag = stratovent_world_colony
+				}
+			}
+		}
+	}
+	situation_log_category = developments
+}
+
+parvus_III_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_swarm.dds"
+	picture = GFX_evt_gray_goo
+	situation_log_category = developments
+}
+
+shroud_forged_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_ancient_alien_temple
+	counter = {
+		shroud_forged_zroni_planet = { max = 3 }
+		shroud_forged_zroni_portal = { max = 3 }
+	}
+	situation_log_category = empire_concerns
+}

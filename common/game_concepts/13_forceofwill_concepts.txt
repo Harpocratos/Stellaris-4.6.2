@@ -1,0 +1,153 @@
+### FORCE OF WILL CONCEPTS
+
+concept_spirit_cultivation = {}
+
+concept_leader_trait_golden_generation = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_elite_alumnus = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_gifted = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+	tooltip_override = "leader_trait:leader_trait_gifted"
+}
+concept_leader_trait_excessive = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_resilient = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_destructive = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_melancholic = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_enlister = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_trait_ruler_champion_of_the_people = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_roamer = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+concept_leader_trait_golden_cooperator = {
+	icon = "gfx/interface/icons/icon_leader.dds"
+}
+
+concept_planetary_decision_meditation = {
+	icon = "gfx/interface/icons/decisions/decision_meditation.dds"
+}
+
+concept_ideology = {
+	alias = { concept_ideologies }
+	databank = {
+		category = db_empire
+		icon = "GFX_text_databank_empire"
+		picture = "GFX_evt_raised_fist"
+		postfix = "REQUIRES_WILLPOWER_DLC"
+	}
+}
+concept_ideology_momentum = {
+	databank = {
+		category = db_empire
+		icon = "GFX_text_databank_empire"
+		picture = "GFX_evt_hive_ideology"
+		postfix = "REQUIRES_WILLPOWER_DLC"
+	}
+}
+concept_ideological_reach = {
+	databank = {
+		category = db_conquest
+		icon = "GFX_text_databank_conquest"
+		picture = "GFX_evt_spiritualist_ideology"
+		postfix = "REQUIRES_WILLPOWER_DLC"
+	}
+}
+concept_galactic_hall = {
+	alias = { concept_galactic_halls }
+	databank = {
+		category = db_development
+		icon = "GFX_text_databank_development"
+		picture = "GFX_evt_galactic_halls"
+		postfix = "REQUIRES_WILLPOWER_DLC"
+	}
+}
+concept_ideological_strength_sources = {
+	icon = "gfx/interface/icons/modifiers/mod_ideological_strength_mult.dds"
+}
+
+concept_ethical_buildings = {
+	icon = "gfx/interface/icons/buildings/building_ideological_hall.dds"
+}
+
+concept_defect_filtering = {}
+
+concept_military_strata = {
+	icon = "gfx/interface/icons/pop_categories/pop_cat_warmongers_high_command.dds"
+}
+
+concept_wartime_modifiers = {
+	icon = "gfx/interface/icons/trade_icons/trade_cat_join_war.dds"
+}
+
+concept_militarist = {
+	icon = "gfx/interface/icons/ethics/ethic_militarist.dds"
+}
+
+concept_immigration_bureau = {
+	icon = "gfx/interface/icons/modules/sb_immigration_bureau.dds"
+}
+
+concept_urban_expansion_frame = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_urban_expansion_framework.dds"
+}
+
+concept_sow_peace_action = {
+	icon = "gfx/interface/icons/diplomacy/sow_peace.dds"
+}
+concept_sow_peace_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_sow_peace.dds"
+}
+
+concept_united_effort = {
+	icon = "gfx/interface/icons/species_right_living_standards.dds"
+}
+concept_humility = {
+	icon = "gfx/interface/icons/species_right_living_standards.dds"
+}
+concept_harmonicism_resolutions = {
+	icon = "gfx/interface/icons/resolutions/resolution_ecolgical_protection.dds"
+}
+
+concept_decision_burden_of_proof = {
+	icon = "gfx/interface/icons/decisions/decision_burden_of_proof.dds"
+}
+
+concept_decision_ideology_authority = {
+	icon = "gfx/interface/icons/decisions/default.dds"
+}
+concept_decision_ideology_authority_hive = {
+	icon = "gfx/interface/icons/decisions/default.dds"
+}
+concept_decision_ideology_authority_machine = {
+	icon = "gfx/interface/icons/decisions/default.dds"
+}
+
+concept_population_control = {
+	icon = "gfx/interface/icons/decisions/decision_politics.dds"
+}
+
+concept_decision_scorched_earth = {
+	icon = "gfx/interface/icons/decisions/decision_molten_planet.dds"
+}
+
+concept_stripmine_planet = {
+	icon = "gfx/interface/icons/decisions/decision_strip_mining.dds"
+}
+
+concept_ideological_rival = {
+	icon = "gfx/interface/icons/diplomacy/diplomacy_status_ideological_rival.dds"
+}

@@ -1,0 +1,11 @@
+chronicles_of_dendrus_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_chronicles_of_dendrus
+	situation_log_category = dig_sites
+}
+
+georadiation_terraforming_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	picture = GFX_evt_georadiation_bell_broken
+	situation_log_category = dig_sites
+}

@@ -1,0 +1,44 @@
+chain_lost_makers = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_lost_makers
+	situation_log_category = precursors
+	counter = {
+		unearthed_memories = {
+			max = 3
+		}
+	}
+	abort_trigger = {
+		NOT = { has_origin = origin_lost_makers }
+	}
+}
+
+pre_chain_lost_makers = {
+	picture = GFX_evt_lost_makers
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = empire_concerns
+	abort_trigger = {
+		NOT = { has_origin = origin_lost_makers }
+	}
+}
+
+chain_golden_generation = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_golden_generation_academy
+	situation_log_category = empire_concerns
+	counter = {
+		years_before_graduation = { show_when_zero = no }
+	}
+	abort_trigger = {
+		NOT = { has_origin = origin_golden_generation }
+	}
+}
+
+force_of_will_chain = {
+	picture = GFX_evt_spiritualist_ideology
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = ambitions
+	counter = {
+		ambition_level_reached = { max = 5 }
+	}
+	situation_log_category = developments
+}

@@ -1,0 +1,20 @@
+# Councilor Documentation
+#
+# councilor_name_key = {
+#	possible = { }								Country scope triggers to evaluate if the council position is allowed.
+#   leader_class = { }							Which leader classes can have this council position. Currently only used for the Recruit new Leader buttons. Default = none.
+#   is_leader_possible = { }					Leader scope triggers to evaluate if a leader can be assigned to this position.
+#	conditional_tooltip = "LOC_KEY"				Custom tooltip text shown for the requirements of the council position.
+#   civic = civic_imperial_cult					Civic that is required for this council position. Also used by UI. Default = none.
+#	custom_unlock_title	= "LOC_KEY"				Custom text shown instead of "UNLOCK_COUNCIL_POSITION_TOOLTIP for council positions without a civic"
+#   modifier = { }								Country Modifier, that is multiplied by assigned Leader's level. In tooltips, shown under the "Empire Effects per Skill Level" header.
+#	triggered_country_modifier = { }			Repeatable. Country Modifier with potential and mult in country scope, multiplied by assigned Leader's level. In tooltips, shown under the "Empire Effects per Skill Level" header.
+#	triggered_planet_modifier = { }				Repeatable. Colony Modifier applied to each colony that the empire owns and controls, while the potential is true. Potential and mult in colony scope, multiplied by assigned Leader's level. In tooltips, shown under the "Colony Effects per Skill Level" header. The council position tooltip always shows it.
+#	custom_tooltip = "LOC_KEY"					Custom tooltip text shown instead of the auto-generated text of modifier, triggered_country_modifier and triggered_planet_modifier. In tooltips, shown under the "Empire Effects per Skill Level" header. custom_tooltip_with_modifiers has no effect when this is set.
+#	custom_tooltip_with_modifiers = "LOC_KEY"	Custom tooltip text shown after the auto-generated text of modifier and triggered_country_modifier. In tooltips, always shown under the "Empire Effects per Skill Level" header, even when the council position has no country modifiers.
+#	icon = "GFX_icon_name"						Icon used for the council position, if a civic is not specified.
+#	optional = { }								Country scope triggers to evaluate if the council position is optional. Default TRUE.
+#	ai_hiring_weight = { ... }					Calculates the weight of a leader passed as scope to determine whether to assign them or not
+#	ai_priority = { ... }						AI will add positions with lower values before positions with higher values. Scope = country, default = 100.
+#	is_enclave_councilor = yes/no				Used to indicate if a councilor position is given by an enclave empire. default = no.
+# }

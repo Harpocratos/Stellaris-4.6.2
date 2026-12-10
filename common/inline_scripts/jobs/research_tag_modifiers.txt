@@ -1,0 +1,16 @@
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_materialist_ideological_reach_add = @researcher_ideological_reach
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+		owner? = { has_edict = research_subsidies }
+	}
+	colony_materialist_ideological_reach_add = @researcher_research_subsidies_ideological_reach
+}

@@ -1,0 +1,215 @@
+@cooldown = 3600
+
+official_ideology_leader = {
+	allow = {
+		custom_tooltip = {
+			fail_text = "federation_leader_must_have_ideology"
+			federation_leader = { exists = ideology }
+		}
+		custom_tooltip = {
+			fail_text = cannot_change_official_ideology_during_war
+			OR = {
+				has_federation_law = official_ideology_leader
+				NOT = { any_member = { is_at_war = yes } }
+			}
+		}
+		custom_tooltip = {
+			NOT = {
+				AND = {
+					NOT = { has_federation_law = official_ideology_leader }
+					has_modifier = federation_law_category_official_ideology_cooldown
+					has_any_federation_law_in_category = law_category_official_ideology
+				}
+			}
+		}
+	}
+	cohesion_growth = -1.0
+	required_centralization = {
+		base = 3
+	}
+	on_enact = {
+		if = {
+			limit = { has_federation_flag = enable_federation_cooldowns }
+			add_modifier = {
+				modifier = federation_law_category_official_ideology_cooldown
+				days = @cooldown
+			}
+		}
+		assign_leader_ideology_to_federation = yes
+	}
+
+	ai_weight = {
+		base = 0
+
+		#Default support
+		modifier = {
+			desc = federation_acceptance_generally_positive
+			add = 51
+		}
+
+		modifier = {
+			desc = federation_acceptance_ideology_member
+			add = 10
+			federation = {
+				federation_leader.ideology? = {
+					any_adopting_country = {
+						is_same_value = root
+					}
+				}
+			}
+		}
+		modifier = {
+			desc = federation_acceptance_president
+			add = 50
+			is_federation_leader = yes
+		}
+		modifier = {
+			desc = federation_acceptance_same_ideology_ethics
+			add = 15
+			federation.federation_leader = { exists = ideology }
+			has_same_ethic_as_ideology = federation.federation_leader.ideology
+		}
+
+		modifier = {
+			desc = federation_acceptance_not_ideology_member
+			add = -10
+			federation = {
+				NOT = {
+					federation_leader.ideology? = {
+						any_adopting_country = {
+							is_same_value = root
+						}
+					}
+				}
+			}
+		}
+		modifier = {
+			desc = federation_acceptance_not_same_ideology_ethics
+			add = -10
+			federation.federation_leader = { exists = ideology }
+			NOT = { has_same_ethic_as_ideology = federation.federation_leader.ideology }
+		}
+		modifier = {
+			desc = federation_acceptance_opposite_ideology_ethics
+			add = -20
+			federation.federation_leader = { exists = ideology }
+			has_opposite_ethic_as_ideology = federation.federation_leader.ideology
+		}
+
+		# Never vote for an ideology we have no affinity with
+		modifier = {
+			desc = federation_acceptance_disliked_ideology
+			add = -100
+			federation.federation_leader = { exists = ideology }
+			foreign_ideology_affinity = {
+				ideology = federation.federation_leader.ideology
+				value <= 0
+			}
+		}
+		complex_trigger_modifier = {
+			desc = federation_acceptance_ideology_affinity
+			potential = {
+				federation.federation_leader = { exists = ideology }
+			}
+			trigger = foreign_ideology_affinity
+			parameters = {
+				ideology = federation.federation_leader.ideology
+			}
+			mult = 2
+			mode = add
+		}
+	}
+}
+
+official_ideology_no = {
+	allow = {
+		custom_tooltip = {
+			NOT = {
+				AND = {
+					NOT = { has_federation_law = official_ideology_no }
+					has_modifier = federation_law_category_official_ideology_cooldown
+					has_any_federation_law_in_category = law_category_official_ideology
+				}
+			}
+		}
+	}
+	on_enact = {
+		if = {
+			limit = { has_federation_law = succession_type_ideology }
+			set_federation_law = succession_type_none
+		}
+		if = {
+			limit = { has_federation_flag = enable_federation_cooldowns }
+			add_modifier = {
+				modifier = federation_law_category_official_ideology_cooldown
+				days = @cooldown
+			}
+		}
+		if = {
+			limit = { exists = ideology }
+			clear_federation_imposed_ideology = yes
+		}
+		abandon_adopted_ideology = yes
+	}
+
+	ai_weight = {
+		base = 0
+
+		#Default support
+		modifier = {
+			desc = federation_acceptance_generally_positive
+			add = 51
+		}
+
+		# Members liking set ideology doesn't want to change
+		modifier = {
+			desc = federation_acceptance_ideology_member
+			add = -10
+			federation = {
+				ideology? = {
+					any_adopting_country = {
+						is_same_value = root
+					}
+				}
+			}
+		}
+		modifier = {
+			desc = federation_acceptance_president
+			add = -50
+			is_federation_leader = yes
+			exists = ideology
+		}
+		modifier = {
+			desc = federation_acceptance_same_ideology_ethics
+			add = -20
+			federation = { exists = ideology }
+			has_same_ethic_as_ideology = federation.ideology
+		}
+
+		modifier = {
+			desc = federation_acceptance_not_ideology_member
+			add = 50
+			federation = {
+				NOT = {
+					ideology? = {
+						any_adopting_country = {
+							is_same_value = root
+						}
+					}
+				}
+			}
+		}
+		modifier = {
+			desc = federation_acceptance_not_same_ideology_ethics
+			add = 10
+			federation = { exists = ideology }
+			NOT = { has_same_ethic_as_ideology = federation.ideology }
+		}
+		modifier = {
+			desc = federation_acceptance_opposite_ideology_ethics
+			add = 20
+			federation = { exists = ideology }
+			has_opposite_ethic_as_ideology = federation.ideology
+		}
+	}
+}

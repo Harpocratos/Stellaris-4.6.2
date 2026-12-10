@@ -1,0 +1,37 @@
+# Federation Law Categories
+#
+# A law category groups mutually-exclusive federation laws (e.g. all the centralization tiers).
+# Every federation law (common/federation_laws/) must belong to exactly one category. The category
+# key is also its localisation name key.
+#
+# federation_law_category_example = {
+#
+#	### Availability ###
+#
+#	potential = {                                 # Whether the whole category is shown for this federation. Scope = Federation.
+#		OR = {
+#			has_federation_law = succession_type_strongest
+#			has_federation_law = succession_type_strongest_hegemony
+#		}
+#	}
+#
+#	### Flags ###
+#
+#	centralization = yes                          # Marks this as the centralization category (default no). Its laws must all set unlocks_centralization > 0; laws in non-centralization categories must not.
+#
+#	show_succession_date = yes                    # Show the next succession date in the tooltips of this category's laws (default no).
+#
+#	### Laws ###
+#
+#	laws = {                                      # Ordered list of federation law keys in this category. Each key must exist in common/federation_laws/.
+#		example_law_a
+#		example_law_b
+#	}
+#
+#	# Default law: set the federation's starting law explicitly in the federation type's on_create
+#	# (set_federation_law = <key>), the same as every other category. If a category has no law set, the engine
+#	# falls back to auto-assigning one (the last potential + allowed law in the list) - but relying on that is
+#	# discouraged, since it can auto-select a gated option once its requirement is met. Always set the intended
+#	# default in on_create instead.
+#
+# }
