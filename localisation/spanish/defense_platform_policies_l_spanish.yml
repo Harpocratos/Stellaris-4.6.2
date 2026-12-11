@@ -1,0 +1,23 @@
+﻿l_spanish:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "Protocolos de plataforma de defensa"
+ policy_defense_platform_protocols_desc: "Órdenes de actuación que determinan cómo se blindan, alimentan y recuperan nuestras plataformas de defensa."
+ defense_platform_standard: "Doctrina estándar"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "Las plataformas de defensa operan con arreglo a especificaciones básicas.\n\n§ENo se prevén efectos ni mantenimiento adicionales.§!"
+ defense_platform_synchronized_shielding: "Escudo sincronizado"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "La distribución síncrona de potencia escuda nuestras plataformas de defensa de los proyectiles más dañinos.\n\n§EEl cañón estelar inflige menos daño a las plataformas de defensa.§!"
+ defense_platform_synchronized_shielding_effect: "Reducción de daño del cañón estelar: §G+60%§!"
+ defense_platform_reinforced_plating: "Blindaje reforzado"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "El blindaje ablativo multicapa refuerza nuestras bases estelares y sus plataformas de defensa contra toda clase de ataques.\n\n§ETodas las armas infligen menos daño a las bases estelares y sus plataformas de defensa.§!"
+ defense_platform_reinforced_plating_effect: "Reducción del daño a las bases estelares y plataformas de defensa: §G+15%§!"
+ defense_platform_resilient_frames: "Armazones resistentes"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "Gracias al uso de núcleos de energía redundantes y bastidores modulares, las plataformas que sufren daños graves se pueden desconectar y reiniciarse en lugar de sufrir averías irremediables.\n\n§ELas plataformas de defensa se inhabilitan en lugar de destruirse, y vuelven a activarse una vez concluida la batalla.§!"
+ defense_platform_provocation_arrays: "Matrices de provocación"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "Sirviéndonos de reclamos sensoriales agresivos y una disposición armamentística desafiante que tiente al enemigo, logramos que sus ataques se concentren en nuestras plataformas, eximiendo así a la flota.\n\n§EEs mucho más probable que las naves enemigas ataquen nuestras plataformas defensivas en combate.§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "Blindaje reforzado"

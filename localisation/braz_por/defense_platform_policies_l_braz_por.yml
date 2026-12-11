@@ -1,0 +1,23 @@
+﻿l_braz_por:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "Protocolos de Plataformas de Defesa"
+ policy_defense_platform_protocols_desc: "Ordens permanentes que determinam a blindagem, alimentação de energia e recuperação de nossas plataformas defensivas."
+ defense_platform_standard: "Doutrina Padrão"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "As plataformas defensivas operam de acordo com as especificações básicas.\n\n§ESem efeitos ou manutenção adicionais.§!"
+ defense_platform_synchronized_shielding: "Escudos Sincronizados"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "Harmonias de escudo distribuídas protegem nossas plataformas defensivas do fogo mais devastador.\n\n§EAs plataformas defensivas sofrem menos dano do Canhão Estelar.§!"
+ defense_platform_synchronized_shielding_effect: "Redução de Dano do Canhão Estelar: §G+60%§!"
+ defense_platform_reinforced_plating: "Revestimento Reforçado"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "Camadas de revestimento ablativo reforçam nossas bases estelares e respectivas plataformas defensivas contra ataques inimigos.\n\n§EBases estelares e respectivas plataformas defensivas sofrem menos dano de todas as armas.§!"
+ defense_platform_reinforced_plating_effect: "Redução de Dano de Bases Estelares e Plataformas de Defesa: §G+15%§!"
+ defense_platform_resilient_frames: "Estruturas Resilientes"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "Núcleos de energia redundantes e estruturas modulares permitem que plataformas avariadas desliguem e reiniciem em vez de quebrarem.\n\n§EAs plataformas defensivas são desativadas em vez de destruídas, e reativadas quando o combate termina.§!"
+ defense_platform_provocation_arrays: "Matrizes de Provocação"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "Travamentos agressivos de sensores e uma postura de armas prontas atraem o fogo inimigo para nossas plataformas e para longe da frota.\n\n§ENaves inimigas têm uma probabilidade muito maior de atacar nossas plataformas defensivas em combate.§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "Revestimento Reforçado"

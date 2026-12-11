@@ -1,0 +1,23 @@
+﻿l_german:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "Verteidigungsplattformprotokolle"
+ policy_defense_platform_protocols_desc: "Diese Vorgaben legen fest, wie unsere Verteidigungsplattformen gepanzert, angetrieben und geborgen werden."
+ defense_platform_standard: "Standarddoktrin"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "Verteidigungsplattformen arbeiten gemäß den Grundspezifikationen.\n\n§EKeine zusätzlichen Auswirkungen oder Unterhalt.§!"
+ defense_platform_synchronized_shielding: "Synchronisierte Schilde"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "Synchronisierte Schilde schützen unsere Verteidigungsplattformen selbst vor heftigem Beschuss.\n\n§EVerteidigungsplattformen erleiden reduzierten Schaden von Sternenkanonen.§!"
+ defense_platform_synchronized_shielding_effect: "Schadensreduktion (Sternenkanone): §G+60%§!"
+ defense_platform_reinforced_plating: "Verstärkte Panzerung"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "Die mehrschichtige Ablativpanzerung erhöht die Widerstandsfähigkeit unserer Sternenbasen und ihrer Verteidigungsplattformen gegen feindlichen Beschuss.\n\n§ESternenbasen und ihrer Verteidigungsplattformen erleiden reduzierten Schaden durch alle Waffentypen.§!"
+ defense_platform_reinforced_plating_effect: "Schadensreduktion (Sternenbasen und Verteidigungsplattformen): §G+15%§!"
+ defense_platform_resilient_frames: "Widerstandsfähige Rahmenstruktur"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "Redundante Energiekernsysteme und eine modulare Rahmenstruktur ermöglichen es schwer beschädigten Plattformen, sich herunterzufahren und neu zu starten, anstatt auseinanderzubrechen.\n\n§EVerteidigungsplattformen werden heruntergefahren statt zerstört und starten bei Kampfende neu.§!"
+ defense_platform_provocation_arrays: "Provokationsarrays"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "Eine aggressive Zielerfassung und die ständige Feuerbereitschaft lenken feindlichen Beschuss auf diese Plattformen und von der Flotte weg.\n\n§EFeindliche Schiffe nehmen während einer Schlacht eher unsere Verteidigungsplattformen unter Beschuss.§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "Verstärkte Panzerung"

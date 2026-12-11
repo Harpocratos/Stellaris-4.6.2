@@ -1,0 +1,23 @@
+﻿l_polish:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "Protokoły platformy obronnej"
+ policy_defense_platform_protocols_desc: "Stałe rozkazy określające, jak opancerzone, zasilane i odzyskiwane są nasze platformy obronne."
+ defense_platform_standard: "Standardowa doktryna"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "Platformy obronne działają według podstawowych specyfikacji.\n\n§EBrak dodatkowych efektów i kosztów utrzymania.§!"
+ defense_platform_synchronized_shielding: "Zsynchronizowane osłony"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "Rozmieszczone osłony chronią nasze platformy obronne przed najpotężniejszym ostrzałem.\n\n§EPlatformy obronne odnoszą mniejsze uszkodzenia od trafień z gwiezdnego działa.§!"
+ defense_platform_synchronized_shielding_effect: "Zmniejszenie uszkodzeń zadawanych przez gwiezdne działo: §G+60%§!"
+ defense_platform_reinforced_plating: "Wzmocnione płyty pancerne"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "Warstwowy pancerz ablacyjny wzmacnia ochronę naszych baz gwiezdnych i platform obronnych przed ostrzałem.\n\n§EBazy gwiezdne oraz ich platformy obronne otrzymują mniejsze uszkodzenia od wszystkich rodzajów broni.§!"
+ defense_platform_reinforced_plating_effect: "Zmniejszenie uszkodzeń zadawanych bazie gwiezdnej i platformie obronnej: §G+15%§!"
+ defense_platform_resilient_frames: "Odporne szkielety"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "Podwójne rdzenie energetyczne i budowa modułowa sprawiają, że uszkodzone platformy wyłączają się i uruchamiają ponownie, zamiast się rozpadać.\n\n§EPlatformy obronne zostają wyłączone, a nie zniszczone, a po zakończeniu walki uruchamiają się ponownie.§!"
+ defense_platform_provocation_arrays: "Sieci prowokujące"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "Agresywne emisje czujników i uzbrojenie przygotowane do otwarcia ognia ściągają nieprzyjacielski ostrzał na nasze platformy, co ułatwia działanie naszej floty.\n\n§EW czasie walki wrogie okręty częściej biorą na cel nasze platformy obronne.§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "Wzmocnione płyty pancerne"

@@ -1,0 +1,23 @@
+﻿l_japanese:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "防衛プラットフォームプロトコル"
+ policy_defense_platform_protocols_desc: "防衛プラットフォームの装甲、 動力供給、 復旧方法を定める運用規定。"
+ defense_platform_standard: "標準ドクトリン"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "防衛プラットフォームは標準仕様に基づいて運用される。\n\n§E追加の効果や維持費は発生しない。§!"
+ defense_platform_synchronized_shielding: "同期シールド"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "分散配置されたシールドを同期させることで、 防衛プラットフォームを苛烈な砲火から守る。\n\n§E防衛プラットフォームが恒星砲から受けるダメージが軽減される。§!"
+ defense_platform_synchronized_shielding_effect: "恒星砲からのダメージを軽減：§G+60%§!"
+ defense_platform_reinforced_plating: "強化装甲"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "積層式アブレーティブ装甲により、 星系基地とその防衛プラットフォームの対砲火防御が強化される。\n\n§E星系基地とその防衛プラットフォームが、 あらゆる兵器から受けるダメージが軽減される。§!"
+ defense_platform_reinforced_plating_effect: "星系基地と防衛プラットフォームが受けるダメージを軽減：§G+15%§!"
+ defense_platform_resilient_frames: "高耐久フレーム"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "冗長化された動力炉とモジュール式フレームにより、 防衛プラットフォームはたとえ大破しても崩壊せず、 機能を停止したのち再起動できる。\n\n§E防衛プラットフォームは破壊されずに機能停止し、 戦闘終了後に再稼働する。§!"
+ defense_platform_provocation_arrays: "挑発アレイ"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "攻撃的なセンサーロックと即応射撃態勢により、 敵の砲火を艦隊から防衛プラットフォームへと引きつける。\n\n§E戦闘中、 敵艦が我々の防衛プラットフォームを標的にする可能性が大幅に上昇する。§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "強化装甲"

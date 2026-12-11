@@ -1,0 +1,23 @@
+﻿l_french:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "Protocoles de plateformes de défense"
+ policy_defense_platform_protocols_desc: "Directives régissant le blindage, l'alimentation et la récupération de nos plateformes de défense."
+ defense_platform_standard: "Doctrine standard"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "Les plateformes de défense fonctionnent conformément aux spécifications de base.\n\n§EPas d'effets supplémentaires ni de coût de maintenance.§!"
+ defense_platform_synchronized_shielding: "Boucliers synchronisés"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "Des boucliers synchronisés protègent nos plateformes de défense même en cas de tirs intenses.\n\n§ELes plateformes de défense subissent moins de dégâts de la part des canons stellaires.§!"
+ defense_platform_synchronized_shielding_effect: "Réduction des dégâts du canon stellaire : §G+60%§!"
+ defense_platform_reinforced_plating: "Revêtement renforcé"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "Le revêtement ablatif multicouche renforce la résistance de nos bases stellaires et de leurs plateformes de défense face aux tirs ennemis.\n\n§ELes bases stellaires et leurs plateformes de défense subissent moins de dégâts de la part de toutes les armes.§!"
+ defense_platform_reinforced_plating_effect: "Réduction des dégâts subis par les bases stellaires et les plateformes de défense : §G+15%§!"
+ defense_platform_resilient_frames: "Structures résilientes"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "Grâce à des noyaux d'alimentation redondants et à une structure modulaire, les plateformes de défense endommagées peuvent s'éteindre et redémarrer au lieu de se désintégrer.\n\n§ELes plateformes de défense sont mises hors service plutôt que détruites, et se réactivent une fois la bataille terminée.§!"
+ defense_platform_provocation_arrays: "Dispositifs de provocation"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "Des capteurs très réactifs et une posture d'armes prêtes à tirer attirent les tirs ennemis vers nos plateformes et les détournent de la flotte.\n\n§EAu cours d'une bataille, les vaisseaux ennemis sont bien plus susceptibles de prendre pour cible nos plateformes de défense.§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "Revêtement renforcé"

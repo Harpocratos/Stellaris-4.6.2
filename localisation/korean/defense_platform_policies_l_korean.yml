@@ -1,0 +1,23 @@
+﻿l_korean:
+ # Defense Platform Protocols policy
+ policy_defense_platform_protocols: "방어 플랫폼 프로토콜"
+ policy_defense_platform_protocols_desc: "방어 플랫폼의 장갑, 동력 공급 및 복구 방식을 규정하는 상시 명령입니다."
+ defense_platform_standard: "표준 교리"
+ defense_platform_standard_name: "$defense_platform_standard$"
+ defense_platform_standard_desc: "방어 플랫폼이 기본 사양으로 운용됩니다.\n\n§E추가 효과나 유지비가 없습니다.§!"
+ defense_platform_synchronized_shielding: "동기화 보호막"
+ defense_platform_synchronized_shielding_name: "$defense_platform_synchronized_shielding$"
+ defense_platform_synchronized_shielding_desc: "분산된 보호 고조파가 방어 플랫폼을 거센 포격으로부터 지켜 줍니다.\n\n§E방어 플랫폼이 항성 캐논으로부터 받는 피해가 감소합니다.§!"
+ defense_platform_synchronized_shielding_effect: "항성 캐논 피해량 감소: §G+60%§!"
+ defense_platform_reinforced_plating: "강화 판금"
+ defense_platform_reinforced_plating_name: "$defense_platform_reinforced_plating$"
+ defense_platform_reinforced_plating_desc: "다층 삭마성 판금으로 항성 기지와 방어 플랫폼을 견고하게 강화해 적의 포격을 더욱 잘 견딜 수 있도록 합니다.\n\n§E항성 기지와 방어 플랫폼이 모든 무기로부터 받는 피해가 감소합니다.§!"
+ defense_platform_reinforced_plating_effect: "항성 기지 및 방어 플랫폼 피해량 감소: §G+15%§!"
+ defense_platform_resilient_frames: "복원성 골조"
+ defense_platform_resilient_frames_name: "$defense_platform_resilient_frames$"
+ defense_platform_resilient_frames_desc: "이중화 동력 코어와 모듈식 골조를 적용해, 플랫폼이 심각하게 손상되더라도 부서지는 대신 동력 차단 후 재가동할 수 있도록 합니다.\n\n§E방어 플랫폼이 파괴되는 대신 비활성화되며, 전투가 끝나면 다시 가동합니다.§!"
+ defense_platform_provocation_arrays: "공격 유도 배열체"
+ defense_platform_provocation_arrays_name: "$defense_platform_provocation_arrays$"
+ defense_platform_provocation_arrays_desc: "공격적인 감지기 포착과 즉각적 발포 태세로 적의 공격을 함대에서 플랫폼으로 유도합니다.\n\n§E적 함선이 전투 중 우리 방어 플랫폼을 표적으로 삼을 확률이 크게 높아집니다.§!"
+ # Fleet modifier from the Reinforced Plating doctrine
+ defense_platform_reinforced_field: "강화 판금"
